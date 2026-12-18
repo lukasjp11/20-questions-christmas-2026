@@ -17,6 +17,8 @@ var TAPE_TILTS = ['-4deg', '3deg', '-2deg', '5deg', '-3deg', '2deg'];
 
 var BACK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18.5L8.5 12 15 5.5"></path></svg>';
 var CROSS_MARK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4l14 13M16 3L4 17" stroke="#B8322A" stroke-width="3.2" stroke-linecap="round" fill="none"></path></svg>';
+var EXPAND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9V3.5H9M15 3.5h5.5V9M20.5 15v5.5H15M9 20.5H3.5V15"></path></svg>';
+var COLLAPSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5V9H3.5M20.5 9H15V3.5M15 20.5V15h5.5M3.5 15H9v5.5"></path></svg>';
 var SQUIGGLE = '<svg class="squiggle" viewBox="0 0 320 22" aria-hidden="true"><path d="M6 14C40 6 70 17 104 11S170 6 206 12 272 16 314 8" fill="none" stroke="#FFF6E8" stroke-width="5" stroke-linecap="round"></path></svg>';
 
 var state = load();
@@ -103,6 +105,10 @@ var actions = {
     if (state.view !== 'round' || !state.answer) return;
     actions.pick(state.cat);
   },
+  fullscreen: function () {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(function () { /* ignore */ });
+  },
   reset: function () {
     if (window.confirm('Start forfra? Alle runder bliver tilgængelige igen.')) {
       state = fresh();
@@ -138,6 +144,7 @@ function boardView() {
   }).join('');
 
   return document.getElementById('garland').innerHTML +
+    '<div class="board-corner">' + fullscreenButton() + '</div>' +
     '<section class="board">' +
       '<div class="title-block">' +
         '<h1 class="title">20 Questions</h1>' + SQUIGGLE +
@@ -146,6 +153,14 @@ function boardView() {
       '<div class="categories">' + cards + '</div>' +
       '<div class="board-footer"><button type="button" class="link-button" data-action="reset">Nulstil spil</button></div>' +
     '</section>';
+}
+
+function fullscreenButton() {
+  if (!document.fullscreenEnabled) return '';
+  var on = Boolean(document.fullscreenElement);
+  var label = on ? 'Afslut fuld skærm' : 'Fuld skærm';
+  return '<button type="button" class="fs-toggle" data-action="fullscreen" aria-label="' + label + '" title="' + label + ' (F)">' +
+    (on ? COLLAPSE_ICON : EXPAND_ICON) + '</button>';
 }
 
 function roundView() {
@@ -182,7 +197,9 @@ function roundView() {
         '<span class="round-icon">' + icon(cat.icon) + '</span>' +
         '<h1 class="round-name">' + esc(cat.navn) + '</h1>' +
       '</div>' +
-      '<div class="round-label">Spørgsmål ' + number + ' af ' + cat.runder.length + '</div>' +
+      '<div class="round-meta">' +
+        '<div class="round-label">Spørgsmål ' + number + ' af ' + cat.runder.length + '</div>' + fullscreenButton() +
+      '</div>' +
     '</div>' +
     '<div class="sheet">' +
       '<span class="tape left" aria-hidden="true"></span><span class="tape green right" aria-hidden="true"></span>' +
@@ -204,6 +221,13 @@ document.addEventListener('click', function (e) {
   var name = el.getAttribute('data-action');
   if (name === 'pick') actions.pick(Number(el.getAttribute('data-cat')));
   else if (actions[name]) actions[name]();
+});
+
+document.addEventListener('fullscreenchange', render);
+
+document.addEventListener('keydown', function (e) {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if ((e.key === 'f' || e.key === 'F') && document.fullscreenEnabled) { e.preventDefault(); actions.fullscreen(); }
 });
 
 document.addEventListener('keydown', function (e) {

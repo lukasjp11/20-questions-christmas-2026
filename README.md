@@ -27,6 +27,8 @@ almindelig skrifttype.
 Spillet husker, hvor langt I er nået, også hvis siden genindlæses.
 "Nulstil spil" nederst på forsiden starter forfra.
 
+Knappen "Fuld skærm" nederst på forsiden (eller tasten F) sætter spillet på fuld skærm.
+
 ### Tastatur (i en runde)
 
 | Tast | Gør |
