@@ -1,7 +1,3 @@
-// Spørgsmålene til spillet. Ret, tilføj eller byt ud her.
-// Hver kategori har et navn, et ikon (cross, notes, gift, tv, person, tree) og 5 runder.
-// Hver runde har et svar og 5 ledetråde, fra sværest til lettest.
-
 window.GAME = {
   "kategorier": [
     { "navn": "Juleevangeliet", "icon": "cross", "runder": [
