@@ -243,6 +243,14 @@ button:focus-visible { outline: 3px dashed var(--on-bg); outline-offset: 5px; }
   transform: rotate(-1deg);
 }
 
+.narrator-hint { margin: 8px 0 14px; font-size: clamp(16px, 1.2vw, 28px); color: var(--on-bg-soft); }
+
+.narrator-answer { align-self: flex-start; transform: rotate(-0.8deg); }
+
+.clue.next .num { border: 3px dashed var(--red); color: var(--red); }
+.clue.next .text { color: var(--ink); }
+.clue.hidden { opacity: 0.4; }
+
 .round-meta { display: flex; align-items: center; gap: clamp(12px, 1.2vw, 28px); }
 
 .round-label { font-size: clamp(20px, 1.7vw, 40px); }

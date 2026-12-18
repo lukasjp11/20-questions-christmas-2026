@@ -21,6 +21,9 @@ var EXPAND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 var COLLAPSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5V9H3.5M20.5 9H15V3.5M15 20.5V15h5.5M3.5 15H9v5.5"></path></svg>';
 var SQUIGGLE = '<svg class="squiggle" viewBox="0 0 320 22" aria-hidden="true"><path d="M6 14C40 6 70 17 104 11S170 6 206 12 272 16 314 8" fill="none" stroke="#FFF6E8" stroke-width="5" stroke-linecap="round"></path></svg>';
 
+var NARRATOR = /[?&]fortaeller\b/.test(location.search);
+var TV_WINDOW = '20-questions-tv';
+
 var state = load();
 
 function fresh() {
@@ -109,6 +112,9 @@ var actions = {
     if (document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen().catch(function () { /* ignore */ });
   },
+  openTv: function () {
+    window.open(location.pathname, TV_WINDOW, 'popup,width=1280,height=720');
+  },
   reset: function () {
     if (window.confirm('Start forfra? Alle runder bliver tilgængelige igen.')) {
       state = fresh();
@@ -143,12 +149,15 @@ function boardView() {
       '</button>';
   }).join('');
 
+
   return document.getElementById('garland').innerHTML +
     '<div class="board-corner">' + fullscreenButton() + '</div>' +
     '<section class="board">' +
       '<div class="title-block">' +
-        '<h1 class="title">20 Questions</h1>' + SQUIGGLE +
+        '<h1 class="title">' + (NARRATOR ? 'Fortæller' : '20 Questions') + '</h1>' + SQUIGGLE +
         '<div class="left-total">' + (totalRounds() - played) + ' af ' + totalRounds() + ' tilbage</div>' +
+        (NARRATOR ? '<p class="narrator-hint">Kun til dig. Vælg kategorien her, så følger tv-vinduet med.</p>' +
+          '<button type="button" class="btn primary" data-action="openTv">Åbn tv-vinduet</button>' : '') +
       '</div>' +
       '<div class="categories">' + cards + '</div>' +
       '<div class="board-footer"><button type="button" class="link-button" data-action="reset">Nulstil spil</button></div>' +
@@ -172,9 +181,15 @@ function roundView() {
   var number = cat.runder.length - leftAfter;
 
   var clues = '';
-  for (var i = 0; i < shown; i++) {
-    var current = !state.answer && i === state.shown - 1;
-    clues += '<li class="clue' + (current ? ' current' : '') + '">' +
+  for (var i = 0; i < (NARRATOR ? count : shown); i++) {
+    var cls = 'clue';
+    if (NARRATOR) {
+      if (!state.answer && i === state.shown) cls += ' next';
+      else if (i >= shown) cls += ' hidden';
+    } else if (!state.answer && i === state.shown - 1) {
+      cls += ' current';
+    }
+    clues += '<li class="' + cls + '">' +
       '<span class="num-col"><span class="num">' + (i + 1) + '</span></span>' +
       '<span class="text">' + esc(rnd.ledetraade[i]) + '</span></li>';
   }
@@ -201,6 +216,7 @@ function roundView() {
         '<div class="round-label">Spørgsmål ' + number + ' af ' + cat.runder.length + '</div>' + fullscreenButton() +
       '</div>' +
     '</div>' +
+    (NARRATOR && !state.answer ? '<div class="answer-note narrator-answer"><span class="label">Svaret er:</span><span class="answer">' + esc(rnd.svar) + '</span></div>' : '') +
     '<div class="sheet">' +
       '<span class="tape left" aria-hidden="true"></span><span class="tape green right" aria-hidden="true"></span>' +
       '<ol class="clues" aria-live="polite">' + clues + '</ol>' +
@@ -225,6 +241,12 @@ document.addEventListener('click', function (e) {
 
 document.addEventListener('fullscreenchange', render);
 
+window.addEventListener('storage', function (e) {
+  if (e.key !== STORE_KEY) return;
+  state = load();
+  render();
+});
+
 document.addEventListener('keydown', function (e) {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   if ((e.key === 'f' || e.key === 'F') && document.fullscreenEnabled) { e.preventDefault(); actions.fullscreen(); }
@@ -239,5 +261,6 @@ document.addEventListener('keydown', function (e) {
   else if (key === 'Escape') { e.preventDefault(); actions.back(); }
 });
 
+if (NARRATOR) document.title = 'Fortæller · 20 Questions';
 render();
 })();
