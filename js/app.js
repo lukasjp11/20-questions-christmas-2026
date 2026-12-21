@@ -7,11 +7,12 @@ var ICONS = {
   "gift": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"4.5\" rx=\"1\"></rect><path d=\"M4.8 12.5V20a1 1 0 0 0 1 1h12.4a1 1 0 0 0 1-1v-7.5\"></path><path d=\"M12 8v13\"></path><path d=\"M12 8C10.6 5 7.2 3.6 6.6 5.4 6 7.2 9.4 8 12 8z\"></path><path d=\"M12 8c1.4-3 4.8-4.4 5.4-2.6.6 1.8-2.8 2.6-5.4 2.6z\"></path></svg>",
   "tv": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"7\" width=\"19\" height=\"13\" rx=\"2.2\"></rect><path d=\"M8 2.8l4 4.2 4-4.2\"></path><path d=\"M9 23h6\"></path></svg>",
   "person": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"></circle><path d=\"M4 21c0-4.2 3.6-7.2 8-7.2s8 3 8 7.2\"></path></svg>",
+  "mug": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 10h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z\"></path><path d=\"M16 12h1.5a2.5 2.5 0 0 1 0 5H16\"></path><path d=\"M8 3c-1 1.2 1 2.2 0 3.6\"></path><path d=\"M12 3c-1 1.2 1 2.2 0 3.6\"></path></svg>",
   "tree": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2.5l4.6 6.2h-2.8l4 5.6h-2.9l3.6 5.2H5.5l3.6-5.2H6.2l4-5.6H7.4z\"></path><path d=\"M12 19.5V22\"></path></svg>"
 };
 
 var GAME = window.GAME;
-var STORE_KEY = '20-questions-state';
+var STORE_KEY = '20-questions-state-' + GAME.id;
 var TILTS = ['-1.6deg', '1.2deg', '-0.6deg', '1.5deg', '-1.1deg', '0.8deg'];
 var TAPE_TILTS = ['-4deg', '3deg', '-2deg', '5deg', '-3deg', '2deg'];
 
@@ -22,7 +23,7 @@ var COLLAPSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 var SQUIGGLE = '<svg class="squiggle" viewBox="0 0 320 22" aria-hidden="true"><path d="M6 14C40 6 70 17 104 11S170 6 206 12 272 16 314 8" fill="none" stroke="#FFF6E8" stroke-width="5" stroke-linecap="round"></path></svg>';
 
 var NARRATOR = /[?&]fortaeller\b/.test(location.search);
-var TV_WINDOW = '20-questions-tv';
+var TV_WINDOW = '20-questions-tv-' + GAME.id;
 
 var state = load();
 

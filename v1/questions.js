@@ -1,4 +1,5 @@
 window.GAME = {
+  "id": "v1",
   "kategorier": [
     { "navn": "Juleevangeliet", "icon": "cross", "runder": [
       { "svar": "Kvirinius", "ledetraade": [
