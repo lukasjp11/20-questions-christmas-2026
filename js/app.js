@@ -180,12 +180,8 @@ function roundView() {
   var clues = '';
   for (var i = 0; i < (NARRATOR ? count : shown); i++) {
     var cls = 'clue';
-    if (NARRATOR) {
-      if (!state.answer && i === state.shown) cls += ' next';
-      else if (i >= shown) cls += ' hidden';
-    } else if (!state.answer && i === state.shown - 1) {
-      cls += ' current';
-    }
+    if (!state.answer && i === state.shown - 1) cls += ' current';
+    else if (i >= shown) cls += ' hidden';
     clues += '<li class="' + cls + '">' +
       '<span class="num-col"><span class="num">' + (i + 1) + '</span></span>' +
       '<span class="text">' + esc(rnd.ledetraade[i]) + '</span></li>';
