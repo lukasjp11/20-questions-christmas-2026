@@ -1,7 +1,7 @@
 :root {
-  --bg: #9E2A22;
-  --on-bg: #FFF6E8;
-  --on-bg-soft: #F3D9CF;
+  --bg: #BC8E5C;
+  --on-bg: #2B1D12;
+  --on-bg-soft: #3A2818;
   --ink: #2B1D12;
   --pencil: #5E5A55;
   --paper: #FFFDF7;
@@ -14,6 +14,11 @@
   --body: 'Patrick Hand', 'Caveat', cursive;
   --blob: 52% 48% 55% 45% / 48% 55% 45% 52%;
   --sketch: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --twine: repeating-linear-gradient(-50deg, #B8322A 0 5px, #FFF7EC 5px 10px);
+  --twine-h: repeating-linear-gradient(40deg, #B8322A 0 5px, #FFF7EC 5px 10px);
+  --bow: clamp(180px, 18vw, 420px);
+  --strand: clamp(8px, 0.8vw, 18px);
+  --halo: drop-shadow(0 0 1.2px #FFF8EC) drop-shadow(0 0 1.2px #FFF8EC) drop-shadow(0 0 1.2px #FFF8EC);
 }
 
 * { box-sizing: border-box; }
@@ -48,9 +53,38 @@ button:focus-visible { outline: 3px dashed var(--on-bg); outline-offset: 5px; }
 
 /* ---------- Start screen ---------- */
 
-.garland { display: block; width: 100%; height: auto; flex-shrink: 0; }
+/* Gift wrap: two strands of baker's twine and a bow with a fir sprig */
+.twine-v, .twine-h { position: absolute; pointer-events: none; z-index: 0; }
+.twine-v { top: 0; bottom: 0; left: 50%; width: calc(var(--strand) * 3); margin-left: calc(var(--strand) * -1.5); }
+.twine-h { left: 0; right: 0; top: calc(var(--bow) * 0.246 - var(--strand) * 1.5); height: calc(var(--strand) * 3); }
+.twine-v::before, .twine-v::after, .twine-h::before, .twine-h::after {
+  content: '';
+  position: absolute;
+  background: var(--twine);
+  box-shadow: 0 2px 5px rgba(60, 30, 10, 0.4);
+}
+.twine-v::before, .twine-v::after { top: 0; bottom: 0; width: var(--strand); }
+.twine-v::before { left: 0; }
+.twine-v::after { right: 0; }
+.twine-h::before, .twine-h::after { left: 0; right: 0; height: var(--strand); background: var(--twine-h); }
+.twine-h::before { top: 0; }
+.twine-h::after { bottom: 0; }
+
+.bow {
+  position: absolute;
+  top: calc(var(--bow) * -0.02);
+  left: 50%;
+  width: var(--bow);
+  height: auto;
+  margin-left: calc(var(--bow) / -2);
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(40, 20, 5, 0.35));
+}
 
 .board {
+  position: relative;
+  z-index: 1;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
@@ -65,21 +99,48 @@ button:focus-visible { outline: 3px dashed var(--on-bg); outline-offset: 5px; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: clamp(-30px, -1.2vw, -12px);
+  gap: 10px;
+  padding-top: calc(var(--bow) * 0.4);
+}
+
+.tag {
+  --notch: clamp(28px, 2.6vw, 60px);
+  position: relative;
+  filter: drop-shadow(0 6px 10px rgba(40, 20, 5, 0.35));
+  transform: rotate(-1.2deg);
+}
+
+.tag-paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--paper);
+  clip-path: polygon(var(--notch) 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%, 0 var(--notch));
+  padding: calc(var(--notch) * 0.75 + 4px) clamp(36px, 4vw, 96px) clamp(16px, 1.5vw, 36px);
+}
+
+.tag-hole {
+  position: absolute;
+  top: calc(var(--notch) * 0.28);
+  left: 50%;
+  width: clamp(14px, 1.2vw, 28px);
+  height: clamp(14px, 1.2vw, 28px);
+  margin-left: clamp(-14px, -0.6vw, -7px);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.18);
+  box-shadow: inset 0 0 0 clamp(3px, 0.28vw, 6px) #B8322A;
 }
 
 .title {
   margin: 0;
   font-family: var(--hand);
   font-weight: 700;
-  font-size: clamp(64px, 7vw, 170px);
+  font-size: clamp(56px, 6.4vw, 150px);
   line-height: 0.9;
-  transform: rotate(-1.5deg);
+  text-align: center;
+  color: var(--green);
 }
 
-.squiggle { width: clamp(220px, 24vw, 580px); height: auto; margin-top: clamp(-8px, -0.4vw, -4px); }
-
-.left-total { font-size: clamp(18px, 1.5vw, 36px); margin-top: 4px; }
 
 .categories {
   --gap-x: clamp(20px, 2.2vw, 52px);
@@ -139,7 +200,7 @@ button:focus-visible { outline: 3px dashed var(--on-bg); outline-offset: 5px; }
   transform: rotate(var(--tape-tilt, -3deg));
 }
 
-.card-icon { width: clamp(34px, 3vw, 72px); height: clamp(34px, 3vw, 72px); color: var(--red); }
+.card-icon { width: clamp(48px, 4.4vw, 104px); height: clamp(48px, 4.4vw, 104px); color: var(--red); }
 .card-icon svg { width: 100%; height: 100%; display: block; }
 
 .card-name {
@@ -150,14 +211,13 @@ button:focus-visible { outline: 3px dashed var(--on-bg); outline-offset: 5px; }
 }
 
 .marks { display: flex; align-items: center; gap: clamp(8px, 0.7vw, 16px); }
-.mark { width: clamp(13px, 1.05vw, 26px); height: clamp(13px, 1.05vw, 26px); }
-.mark.left { border: 3px solid var(--ink); border-radius: var(--blob); }
-.mark.used svg { width: 100%; height: 100%; display: block; }
+.mark { width: clamp(16px, 1.35vw, 32px); height: clamp(16px, 1.35vw, 32px); }
+.mark svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
 .card.done {
-  background: transparent;
-  color: var(--on-bg-soft);
-  border: 3px dashed rgba(255, 246, 232, 0.45);
+  background: rgba(255, 248, 236, 0.4);
+  color: var(--on-bg);
+  border: 3px dashed rgba(43, 29, 18, 0.55);
   box-shadow: none;
   cursor: default;
 }
@@ -167,16 +227,16 @@ button:focus-visible { outline: 3px dashed var(--on-bg); outline-offset: 5px; }
   text-decoration-color: var(--on-bg);
   text-decoration-thickness: 4px;
 }
-.card.done .done-label { font-size: clamp(18px, 1.5vw, 36px); }
 
 .board-footer { display: flex; justify-content: flex-end; }
 
 .link-button {
   min-height: 44px;
-  padding: 6px 4px;
+  padding: 6px 18px;
   border: none;
+  text-shadow: -1.5px 0 #FFF8EC, 1.5px 0 #FFF8EC, 0 -1.5px #FFF8EC, 0 1.5px #FFF8EC;
   background: transparent;
-  color: var(--on-bg-soft);
+  color: var(--on-bg);
   font-family: var(--body);
   font-size: clamp(15px, 1.15vw, 28px);
   text-decoration: underline wavy;
@@ -187,7 +247,7 @@ button:focus-visible { outline: 3px dashed var(--on-bg); outline-offset: 5px; }
   position: absolute;
   top: clamp(10px, 1vw, 24px);
   right: clamp(10px, 1vw, 24px);
-  z-index: 2;
+  z-index: 4;
 }
 
 .fs-toggle {
@@ -204,7 +264,7 @@ button:focus-visible { outline: 3px dashed var(--on-bg); outline-offset: 5px; }
   transition: transform 0.2s ease;
 }
 .fs-toggle:hover { transform: scale(1.1); }
-.fs-toggle svg { width: 62%; height: 62%; }
+.fs-toggle svg { width: 62%; height: 62%; filter: var(--halo); }
 
 /* ---------- Round screen ---------- */
 
@@ -243,9 +303,9 @@ button:focus-visible { outline: 3px dashed var(--on-bg); outline-offset: 5px; }
   transition: transform 0.2s ease;
 }
 .back:hover { transform: scale(1.1); }
-.back svg { width: 80%; height: 80%; }
+.back svg { width: 80%; height: 80%; filter: var(--halo); }
 
-.round-icon { width: clamp(36px, 3vw, 72px); height: clamp(36px, 3vw, 72px); color: var(--on-bg); }
+.round-icon { width: clamp(44px, 3.8vw, 90px); height: clamp(44px, 3.8vw, 90px); color: var(--on-bg); }
 .round-icon svg { width: 100%; height: 100%; display: block; }
 
 .round-name {
