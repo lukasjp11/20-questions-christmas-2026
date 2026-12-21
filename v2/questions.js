@@ -1,7 +1,7 @@
 window.GAME = {
   "id": "v2",
   "kategorier": [
-    { "navn": "Julemad og drikke", "icon": "mug", "runder": [
+    { "navn": "Julemad og drikke", "icon": "gingerbread", "runder": [
       { "svar": "Honninghjerter", "ledetraade": [
         "Brødremenigheden tog min opskrift med fra Tyskland til Christiansfeld.",
         "På tysk hedder kager som mig Lebkuchen.",
